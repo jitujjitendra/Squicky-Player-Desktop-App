@@ -1,0 +1,434 @@
+/* ============================================
+   SQUICKY PLAYER DESKTOP - PLAYER STYLES
+   Video area, control bar, progress bar
+   ============================================ */
+
+/* Video Container */
+.player-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+.player-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player-container.idle .controls-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-container:hover .controls-bar,
+.player-container.paused .controls-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Subtitle Overlay */
+.subtitle-overlay {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  max-width: 80%;
+  z-index: 5;
+}
+
+.subtitle-text {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Controls Bar */
+.controls-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  padding: 40px 16px 12px;
+  transition: opacity 0.3s ease;
+}
+
+/* Progress Bar */
+.progress-container {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: visible;
+  transition: height 0.15s;
+}
+
+.progress-container:hover .progress-bar {
+  height: 6px;
+}
+
+.progress-buffer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.progress-played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--brand-primary);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.progress-handle {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--brand-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.15s;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.progress-container:hover .progress-handle {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.progress-tooltip {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  margin-bottom: 8px;
+}
+
+.progress-container:hover .progress-tooltip {
+  opacity: 1;
+}
+
+/* Chapter Markers */
+.chapter-marker {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Controls Row */
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.controls-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.controls-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Control Button */
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.ctrl-btn.active {
+  color: var(--brand-primary);
+}
+
+.ctrl-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ctrl-btn.btn-play svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Time Display */
+.time-display {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 8px;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.time-separator {
+  margin: 0 4px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Volume Control */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.volume-slider-container {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.volume-control:hover .volume-slider-container {
+  width: 80px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Speed Control */
+.speed-control {
+  position: relative;
+}
+
+.speed-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.85);
+  min-width: 40px;
+  text-align: center;
+}
+
+.speed-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.speed-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 8px;
+  min-width: 80px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  z-index: 100;
+}
+
+.speed-menu.open {
+  display: block;
+  animation: slideUp 0.15s ease-out;
+}
+
+.speed-option {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.speed-option:hover {
+  background: var(--surface-100);
+  color: var(--text-primary);
+}
+
+.speed-option.active {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Audio Track Menu */
+.audio-track-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 8px;
+  min-width: 200px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  z-index: 100;
+}
+
+.audio-track-menu.open {
+  display: block;
+  animation: slideUp 0.15s ease-out;
+}
+
+.audio-track-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.audio-track-option:hover {
+  background: var(--surface-100);
+  color: var(--text-primary);
+}
+
+.audio-track-option.active {
+  color: var(--brand-primary);
+}
+
+/* Empty Player State */
+.player-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.player-empty-state .empty-icon {
+  width: 80px;
+  height: 80px;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.player-empty-state h2 {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.player-empty-state p {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 300px;
+}
+
+.player-empty-state .btn-open {
+  margin-top: 8px;
+  padding: 10px 24px;
+  background: var(--brand-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.player-empty-state .btn-open:hover {
+  background: var(--brand-accent);
+}
+
+.player-empty-state .btn-open:active {
+  transform: scale(0.96);
+}
+
+/* A-B Loop Indicator */
+.ab-loop-indicator {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: rgba(var(--brand-primary), 0.2);
+  border-left: 2px solid var(--brand-primary);
+  border-right: 2px solid var(--brand-primary);
+  pointer-events: none;
+}

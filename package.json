@@ -1,0 +1,15 @@
+{
+  "name": "squicky-player-desktop",
+  "version": "1.0.0",
+  "description": "Squicky Player Desktop - A powerful cross-platform media player",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.5.9",
+    "@tauri-apps/api": "^1.5.3"
+  }
+}

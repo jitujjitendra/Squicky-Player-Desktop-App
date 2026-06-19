@@ -1,0 +1,198 @@
+/* ============================================
+   SQUICKY PLAYER DESKTOP - MINI PLAYER
+   Compact floating window mode
+   ============================================ */
+
+/* Mini Player Mode */
+.app.mini-player {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app.mini-player .titlebar,
+.app.mini-player .library-panel,
+.app.mini-player .playlist-panel,
+.app.mini-player .settings-overlay {
+  display: none;
+}
+
+.app.mini-player .main-content {
+  flex-direction: row;
+  height: 100%;
+}
+
+.app.mini-player .player-container {
+  width: 120px;
+  min-width: 120px;
+  height: 100%;
+}
+
+.app.mini-player .player-container video {
+  object-fit: cover;
+}
+
+.app.mini-player .controls-bar {
+  display: none;
+}
+
+/* Mini Player Info */
+.mini-player-info {
+  display: none;
+  flex: 1;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+}
+
+.app.mini-player .mini-player-info {
+  display: flex;
+}
+
+.mini-player-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-player-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-player-artist {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mini Player Controls */
+.mini-player-controls {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.app.mini-player .mini-player-controls {
+  display: flex;
+}
+
+.mini-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: background 0.15s, color 0.15s;
+}
+
+.mini-ctrl-btn:hover {
+  background: var(--surface-200);
+  color: var(--text-primary);
+}
+
+.mini-ctrl-btn.btn-play-mini {
+  width: 36px;
+  height: 36px;
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+.mini-ctrl-btn.btn-play-mini:hover {
+  background: var(--brand-accent);
+}
+
+.mini-ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Mini Player Close/Expand */
+.mini-player-actions {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 8px;
+  flex-shrink: 0;
+}
+
+.app.mini-player .mini-player-actions {
+  display: flex;
+}
+
+.mini-action-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.mini-action-btn:hover {
+  background: var(--surface-200);
+  color: var(--text-primary);
+}
+
+.mini-action-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Mini Player Drag Handle */
+.mini-player-drag {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  cursor: move;
+  background: transparent;
+}
+
+.app.mini-player .mini-player-drag {
+  display: block;
+}
+
+/* Mini Player Progress */
+.mini-player-progress {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--surface-200);
+}
+
+.app.mini-player .mini-player-progress {
+  display: block;
+}
+
+.mini-player-progress-fill {
+  height: 100%;
+  background: var(--brand-primary);
+  transition: width 0.3s linear;
+}
+
+/* Visualizer in Mini Player (for audio) */
+.app.mini-player .visualizer-container {
+  width: 120px;
+  min-width: 120px;
+  height: 100%;
+}

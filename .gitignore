@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Rust build output
+src-tauri/target/
+
+# Frontend build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build artifacts
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.snap
+
+# Tauri build
+src-tauri/target/
+src-tauri/WixTools/
+src-tauri/icons/*.ico.bak
+src-tauri/icons/*.icns.bak
+
+# FFmpeg local builds
+ffmpeg-build/
+ffmpeg-dev/
+
+# Coverage
+coverage/
+*.lcov
+
+# Misc
+*.bak
+*.tmp
+*.orig

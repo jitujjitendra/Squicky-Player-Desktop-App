@@ -1,0 +1,36 @@
+[package]
+name = "squicky-player-desktop"
+version = "1.0.0"
+description = "Squicky Player Desktop - A powerful cross-platform media player"
+authors = ["Squicky Team"]
+license = "MIT"
+repository = ""
+edition = "2021"
+rust-version = "1.70"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.6", features = [
+  "api-all",
+  "updater",
+  "system-tray",
+  "devtools"
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ffmpeg-next = "6.1"
+directories = "5.0"
+tokio = { version = "1.35", features = ["full"] }
+walkdir = "2.4"
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+uuid = { version = "1.6", features = ["v4"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
